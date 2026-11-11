@@ -1,0 +1,10 @@
+{
+  "file": "data/schema/LandXML-1.2.xsd",
+  "url": "http://www.landxml.org/schema/LandXML-1.2/LandXML-1.2.xsd",
+  "retrieved_utc": "2026-11-08T19:21:13Z",
+  "sha256": "f4f732341970a923943f94592a3fde0838534515d564a699761e85420fad4d77",
+  "bytes": 225951,
+  "header": "Date Posted: 7/29/2008",
+  "licence_note": "Unmodified copy of the official LandXML 1.2 schema published by LandXML.org, which describes LandXML as a non-proprietary data standard. The file carries no licence statement; it is included only so that the tests can validate exports offline and is not covered by this repository's MIT licence. The site is served over plain HTTP only, so the SHA-256 above is the integrity reference.",
+  "line_endings": "CRLF (kept byte-exact; see .gitattributes)"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "data/raw/osm_ewl_tuas.json",
+  "sha256": "1683d0ca58cc5d551ce6820f215a3ddcf5fef2c03548b896c4a5ad5242c046e4",
+  "bytes": 59315,
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:90][bbox:1.312,103.630,1.346,103.705];\n(\n  way[\"railway\"=\"subway\"][!\"service\"];\n  node[\"railway\"=\"station\"][\"station\"=\"subway\"];\n  way[\"railway\"=\"platform\"];\n  way[\"public_transport\"=\"platform\"];\n);\nout body geom;\n",
+  "osm_base_timestamp": "2026-11-08T19:27:05Z",
+  "retrieved_utc": "2026-11-08T19:28:16Z",
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "elements": 28,
+  "licence": "ODbL 1.0 - (c) OpenStreetMap contributors - https://www.openstreetmap.org/copyright"
+}

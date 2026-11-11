@@ -1,0 +1,93 @@
+{
+  "line": "East West Line (OSM name tags)",
+  "from_station": "Tuas Link (EW33)",
+  "to": "400 m beyond Pioneer (EW28) station node",
+  "track": "eastbound",
+  "track_note": "OSM railway:preferred_direction=forward along the chain from Tuas Link towards Pioneer",
+  "way_ids": [
+    1396222554,
+    160808332,
+    1391289314,
+    1391289313,
+    141393160
+  ],
+  "vertices": 165,
+  "length_m": 10030.2321,
+  "vertex_spacing_median_m": 34.7485,
+  "vertex_spacing_max_m": 577.6829,
+  "stations": [
+    {
+      "ref": "EW33",
+      "name": "Tuas Link",
+      "chainage_m": 92.3984,
+      "offset_m": -7.1661
+    },
+    {
+      "ref": "EW32",
+      "name": "Tuas West Road",
+      "chainage_m": 1443.5827,
+      "offset_m": -8.3581
+    },
+    {
+      "ref": "EW31",
+      "name": "Tuas Crescent",
+      "chainage_m": 2874.6933,
+      "offset_m": -9.1537
+    },
+    {
+      "ref": "EW30",
+      "name": "Gul Circle",
+      "chainage_m": 4545.9759,
+      "offset_m": -10.881
+    },
+    {
+      "ref": "EW29",
+      "name": "Joo Koon",
+      "chainage_m": 6894.809,
+      "offset_m": -8.3909
+    },
+    {
+      "ref": "EW28",
+      "name": "Pioneer",
+      "chainage_m": 9546.5179,
+      "offset_m": -6.8461
+    }
+  ],
+  "osm_tags_on_track_ways": {
+    "gauge": [
+      "1435"
+    ],
+    "bridge": [
+      "yes"
+    ],
+    "railway:preferred_direction": [
+      "both",
+      "forward"
+    ],
+    "electrified": [
+      "rail"
+    ],
+    "voltage": [
+      "750"
+    ]
+  },
+  "track_ways_without_bridge_tag": 0,
+  "other_track": {
+    "label": "westbound",
+    "way_ids": [
+      1396222553,
+      160808340,
+      1306176982,
+      1306176981,
+      1306176980,
+      1391289315,
+      1391289312,
+      141367961
+    ],
+    "vertices": 155,
+    "length_m": 10050.6452
+  },
+  "osm_base_timestamp": "2026-11-08T19:27:05Z",
+  "osm_sha256": "1683d0ca58cc5d551ce6820f215a3ddcf5fef2c03548b896c4a5ad5242c046e4",
+  "crs": "EPSG:3414"
+}

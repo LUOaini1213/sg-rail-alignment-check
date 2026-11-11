@@ -1,0 +1,10 @@
+# Python 3.11. Direct dependencies, pinned to the versions the committed results were made with.
+numpy==2.4.6
+scipy==1.17.1
+pyproj==3.7.2
+lxml==6.1.3
+ezdxf==1.4.5
+matplotlib==3.11.2
+pyogrio==0.13.0
+pyyaml==6.0.3
+pytest==9.2.0

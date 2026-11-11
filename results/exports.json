@@ -1,0 +1,37 @@
+{
+  "landxml": {
+    "file": "exports/ewl_tuas_link_pioneer_eb.xml",
+    "schema": "data/schema/LandXML-1.2.xsd",
+    "schema_sha256": "f4f732341970a923943f94592a3fde0838534515d564a699761e85420fad4d77",
+    "valid": true,
+    "errors": [],
+    "elements": 61,
+    "lines": 26,
+    "spirals": 10,
+    "curves": 25,
+    "readback_max_position_difference_mm": 0.0016,
+    "readback_length_difference_mm": 0.001
+  },
+  "dxf": {
+    "file": "exports/ewl_tuas_link_pioneer_eb.dxf",
+    "lines": 26,
+    "arcs": 25,
+    "spiral_polylines": 10,
+    "insunits": 6
+  },
+  "setout": {
+    "file": "exports/ewl_tuas_link_pioneer_eb_setout_20m.csv",
+    "rows": 503,
+    "step_m": 20.0
+  },
+  "keypoints": {
+    "file": "exports/ewl_tuas_link_pioneer_eb_keypoints.csv",
+    "rows": 62
+  },
+  "dgn": {
+    "file": "exports/ewl_tuas_link_pioneer_eb.dgn",
+    "features": 61,
+    "features_read_back": 61,
+    "note": "written with GDAL's DGN (v7) driver via pyogrio and read back with it; not opened in any other software"
+  }
+}

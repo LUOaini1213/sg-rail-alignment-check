@@ -1,0 +1,30 @@
+{
+  "document": "LTA Civil Design Criteria for Civil & Structural Works, E/GD/09/106/A3 (Dec 2025), Chapter 2 Track Alignment",
+  "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/pdf/TransportInfrastructure/civil_standards/pdf/EGD09106A3-Overall.pdf",
+  "listed_on": "https://www.lta.gov.sg/content/ltagov/en/industry_innovations/industry_matters/development_construction_specifications_resources/Transport_Infrastructure_Design_Criteria_and_Specifications.html",
+  "retrieved": "2026-11-09 (SGT)",
+  "pdf_sha256": "abcc359f788a6a4841836df215fb952ee99d19e5220beaf1c4d1df461e3c916f",
+  "pdf_bytes": 9192841,
+  "copyright": "(c) Land Transport Authority, Singapore. The document is not included in this repository and is not offered under the Singapore Open Data Licence. Only the individual limit values that the calculation uses are quoted below, each with its clause number and PDF page, so that they can be checked against the original, which is the authoritative text.",
+  "note": "Values typed in by hand from the PDF. The criteria are for the design of new MRT works; the line studied here was built earlier and is not claimed to have been designed to this revision.",
+  "track_gauge_mm": {"value": 1435, "clause": "2.2.1.1", "pdf_page": 31},
+  "radius_min_m": {"mainline_aboveground": {"minimum": 500, "absolute_minimum": 400}, "clause": "2.2.1.7", "pdf_page": 32},
+  "platform_track_straight_clearance_m": {"value": 20, "clause": "2.2.1.9", "pdf_page": 32},
+  "element_length": {"desirable_factor": 0.40, "minimum_factor": 0.25, "absolute_minimum_m": 20, "clause": "2.2.1.11", "pdf_page": 33},
+  "equilibrium_cant": {"constant": 11.82, "applied_cant_step_mm": 5, "gauge_mm": 1435, "clause": "2.2.2.12", "pdf_page": 34},
+  "applied_cant_max_mm": {
+    "concrete": {"maximum": 125, "absolute_maximum": 150},
+    "ballasted": {"maximum": 110, "absolute_maximum": 125},
+    "clause": "2.2.2.13", "pdf_page": 34
+  },
+  "cant_deficiency_plain_line_mm": {"maximum": 100, "absolute_maximum": 110, "clause": "2.2.2.14", "pdf_page": 35},
+  "lateral_acceleration_formula": {"g_ms2": 9.81, "track_centres_mm": 1500, "clause": "2.2.2.14", "pdf_page": 35},
+  "operating_below_permissible_kmh": {"value": 10, "clause": "2.2.2.16", "pdf_page": 35},
+  "transition_required_if_deficiency_mm": {"value": 30, "clause": "2.2.3.2", "pdf_page": 36},
+  "cant_gradient": {"absolute_maximum_1_in": 500, "clause": "2.2.3.5", "pdf_page": 38},
+  "rate_of_change_of_cant_mm_s": {"maximum": 35, "absolute_maximum": 50, "clause": "2.2.3.6", "pdf_page": 38},
+  "rate_of_change_of_cant_deficiency_mm_s": {"maximum": 35, "absolute_maximum": 55, "clause": "2.2.3.6", "pdf_page": 38},
+  "transition_length_m": {"gradient_factor_desirable": 8, "gradient_factor_minimum": 5, "absolute_minimum": 20, "clause": "2.2.3.7", "pdf_page": 38},
+  "chainage_decimals": {"value": 3, "clause": "2.2.4.2", "pdf_page": 40},
+  "coordinate_decimals": {"value": 4, "clause": "2.2.5.2", "pdf_page": 40}
+}

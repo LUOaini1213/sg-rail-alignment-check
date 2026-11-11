@@ -1,0 +1,52 @@
+{
+  "curves": 25,
+  "major_curves": 7,
+  "minor_curves": 18,
+  "elements": 61,
+  "elements_by_type": {
+    "line": 26,
+    "spiral": 10,
+    "arc": 25
+  },
+  "alignment_length_m": 10030.4292,
+  "vertex_offset_rms_m": 0.4983,
+  "vertex_offset_max_m": 2.191,
+  "vertex_offset_p95_m": 1.1001,
+  "line_offset_rms_m": 0.5839,
+  "line_offset_max_m": 2.191,
+  "fit_points": 165,
+  "free_parameters": 59,
+  "sigma0_m": 0.6217,
+  "converged": true,
+  "message": "`ftol` termination condition is satisfied.",
+  "monte_carlo_runs": 8,
+  "monte_carlo_sigma_m": 0.4983,
+  "monte_carlo_converged": 0,
+  "profile_chi2_threshold_m2": 0.954,
+  "settings": {
+    "seg_sigma_m": 25.0,
+    "seg_kappa_min_per_m": 0.0003,
+    "seg_deflection_min_deg": 1.5,
+    "major_deflection_deg": 10.0,
+    "fit_data_step_m": 0.0,
+    "r_minor_assumed_m": 1000.0,
+    "ls_grid_m": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140
+    ],
+    "ls_start_m": 40.0
+  }
+}

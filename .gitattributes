@@ -1,0 +1,11 @@
+# Normalise text files to LF in the repository and in working trees.
+* text=auto eol=lf
+
+# Byte-exact inputs whose SHA-256 is recorded and re-checked by the tests:
+# never convert their line endings.
+data/raw/*.json -text
+data/schema/*.xsd -text
+
+# Binary outputs
+*.png binary
+*.dgn binary

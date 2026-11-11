@@ -1,0 +1,12 @@
+[project]
+name = "sg-rail-alignment-check"
+version = "0.1.0"
+description = "Horizontal alignment reconstruction and desk check of an OpenStreetMap MRT track (personal desk study)"
+requires-python = ">=3.11"
+license = { text = "MIT (code); data: see LICENSE" }
+authors = [{ name = "LUOaini1213" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: re-runs the baseline fit from the OSM snapshot (about a minute)"]
+addopts = "-ra"
