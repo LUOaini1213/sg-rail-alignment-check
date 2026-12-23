@@ -210,7 +210,8 @@ added for them are in `tests/test_round2.py`. The current suite catches {{j:resu
 ## Reproduce
 
 ```
-python -m venv .venv && .venv/Scripts/activate   # Python 3.11; cmd / PowerShell: .venv\Scripts\activate
+python -m venv .venv                     # Python 3.11
+.venv\Scripts\activate                   # cmd / PowerShell; Git Bash: source .venv/Scripts/activate; Linux / macOS: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pytest -q                      # offline, uses the committed files
 python scripts/run_all.py                # re-creates results/, exports/, figures/, README.md
