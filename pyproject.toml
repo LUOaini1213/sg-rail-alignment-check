@@ -3,7 +3,7 @@ name = "sg-rail-alignment-check"
 version = "0.1.0"
 description = "Horizontal alignment reconstruction and desk check of an OpenStreetMap MRT track (personal desk study)"
 requires-python = ">=3.11"
-license = { text = "MIT (code); data: see LICENSE" }
+license = { text = "MIT (code); data: see THIRD_PARTY_NOTICES.md" }
 authors = [{ name = "LUOaini1213" }]
 
 [tool.pytest.ini_options]

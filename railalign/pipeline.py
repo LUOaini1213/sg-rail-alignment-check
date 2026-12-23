@@ -2,7 +2,7 @@
 
     python scripts/run_all.py            # full run (~20 min: profiles + Monte Carlo)
 
-Every number quoted in README.md is read from a file written here (see scripts/build_readme.py).
+Every number quoted in README.md is read from a file written here (see railalign/readme.py).
 """
 import csv
 import json
@@ -129,7 +129,7 @@ def keypoint_chainages(al):
 
 def profile_interval(rows, s2):
     """Grid values whose vertex SSR is within chi2(1, 0.95) * s2 of the best one. Only rows
-    whose local re-fit was accepted (no overlapping elements, solver converged) count."""
+    whose local re-fit was accepted (overlaps within C.OVERLAP_TOL_M, solver converged) count."""
     grid = [r["ls_m"] for r in rows]
     rows = [r for r in rows if r.get("feasible", True)] or rows
     best = min(rows, key=lambda r: r["ssr_vertices_m2"])
@@ -146,7 +146,7 @@ def _mc_run(args):
     nx = rng.normal(0.0, sigma, len(x))
     ny = rng.normal(0.0, sigma, len(y))
     res = fit.refit_with_data(base, x + nx, y + ny)
-    return seed, [c.radius for c in res.curves], res.ssr, res.success
+    return seed, [c.radius for c in res.curves], res.ssr, res.success, 1000.0 * res.overlap_m
 
 
 def _variant_run(args):
@@ -157,15 +157,19 @@ def _variant_run(args):
 
 
 def match_curves(ref, cand, max_dist=80.0):
-    """ref/cand: lists of dict(name, x, y, sign). Returns {ref name: cand index or None}."""
-    out = {}
+    """ref/cand: lists of dict(name, x, y, sign). Returns {ref name: cand index or None}.
+    One to one, nearest pairs first: a merged curve is not counted for two reference curves."""
+    pairs = []
     for r in ref:
-        best, bd = None, max_dist
         for j, c in enumerate(cand):
             d = math.hypot(c["x"] - r["x"], c["y"] - r["y"])
-            if c["sign"] == r["sign"] and d < bd:
-                best, bd = j, d
-        out[r["name"]] = best
+            if c["sign"] == r["sign"] and d < max_dist:
+                pairs.append((d, r["name"], j))
+    out, used = {r["name"]: None for r in ref}, set()
+    for _, name, j in sorted(pairs):
+        if out[name] is None and j not in used:
+            out[name] = j
+            used.add(j)
     return out
 
 
@@ -215,7 +219,7 @@ def run(workers=3, mc_runs=C.MONTE_CARLO_RUNS, log=print):
     vs, vo = al.project(tr.x, tr.y)
     lx, ly = fit.densify(tr.x, tr.y, 1.0)
     _, lo_ = al.project(lx, ly)
-    s2 = float(np.mean(vo ** 2))
+    s2 = base.sigma0 ** 2          # residual variance: SSR / (vertices - fitted parameters)
     kpc = keypoint_chainages(al)
     pts = curve_points(base, regions)
 
@@ -261,10 +265,10 @@ def run(workers=3, mc_runs=C.MONTE_CARLO_RUNS, log=print):
     else:
         mc = [_mc_run(j) for j in jobs]
     mc_rows = []
-    for seed, radii, ssr, ok in mc:
+    for seed, radii, ssr, ok, overlap in mc:
         for nm, R, reg in zip(names, radii, regions):
             if reg.major:
-                mc_rows.append({"seed": seed, "curve": nm, "radius_m": R, "ssr_m2": ssr, "converged": ok})
+                mc_rows.append({"seed": seed, "curve": nm, "radius_m": R, "ssr_m2": ssr, "overlap_mm": overlap, "converged": ok})
     write_csv("results/monte_carlo.csv", mc_rows)
     mc_stats = {}
     for nm, reg in zip(names, regions):
@@ -421,6 +425,7 @@ def run(workers=3, mc_runs=C.MONTE_CARLO_RUNS, log=print):
         "settings": {"seg_sigma_m": C.SEG_SIGMA_M, "seg_kappa_min_per_m": C.SEG_KAPPA_MIN,
                      "seg_deflection_min_deg": C.SEG_DEFLECTION_MIN_DEG, "major_deflection_deg": C.MAJOR_DEFLECTION_DEG,
                      "fit_data_step_m": C.FIT_DATA_STEP_M, "r_minor_assumed_m": C.R_MINOR_ASSUMED_M,
+                     "overlap_tolerance_mm": 1000.0 * C.OVERLAP_TOL_M,
                      "ls_grid_m": list(C.LS_GRID_M), "ls_start_m": C.LS_START_M},
     }
     write_json("results/fit_summary.json", fit_summary)
@@ -523,7 +528,7 @@ def redo_dgn():
 
 
 def keypoint_rows(al, curve_rows, des_rows):
-    """Key points table with the fields listed in CDC cl. 2.2.5.2 (speeds and cant only for
+    """Key points table with most of the fields listed in CDC cl. 2.2.5.2 (speeds and cant only for
     major curves; cant is the ASSUMED concrete-track maximum, not as-built)."""
     by_curve = {r["curve"]: r for r in curve_rows}
     speed = {(r["curve"]): r for r in des_rows if r["track_form"] == C.PRIMARY_TRACK_FORM and r["limits"] == "desirable"}

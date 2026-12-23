@@ -1,7 +1,7 @@
 {
   "round": 2,
-  "tests_collected": 79,
-  "tests_run_per_mutant": 77,
+  "tests_collected": 83,
+  "tests_run_per_mutant": 81,
   "test_files_left_out": [],
   "selection": "pytest -x -m 'not slow' --deselect tests/test_readme.py::test_readme_is_the_rendered_template",
   "baseline_passed": true,
@@ -17,7 +17,7 @@
       "description": "clothoid heading integrated with the wrong quadratic term",
       "compiled": true,
       "killed": true,
-      "seconds": 4.1,
+      "seconds": 2.7,
       "first_failure": "FAILED tests/test_exports.py::test_landxml_stationing_is_continuous"
     },
     {
@@ -26,7 +26,7 @@
       "description": "arc closed form: wrong sign of the northing term",
       "compiled": true,
       "killed": true,
-      "seconds": 4.2,
+      "seconds": 2.8,
       "first_failure": "FAILED tests/test_exports.py::test_landxml_stationing_is_continuous"
     },
     {
@@ -35,7 +35,7 @@
       "description": "unequal transitions: shifts swapped in the entry tangent length",
       "compiled": true,
       "killed": true,
-      "seconds": 7.4,
+      "seconds": 5.7,
       "first_failure": "FAILED tests/test_geometry.py::test_pi_layout_closes_on_its_tangents[1.0]"
     },
     {
@@ -44,7 +44,7 @@
       "description": "abscissa k of the shifted tangent point approximated",
       "compiled": true,
       "killed": true,
-      "seconds": 7.1,
+      "seconds": 5.7,
       "first_failure": "FAILED tests/test_geometry.py::test_shift_and_tangent_abscissa_series"
     },
     {
@@ -53,7 +53,7 @@
       "description": "circular arc length: entry clothoid angle doubled",
       "compiled": true,
       "killed": true,
-      "seconds": 7.5,
+      "seconds": 6.1,
       "first_failure": "FAILED tests/test_geometry.py::test_pi_layout_closes_on_its_tangents[1.0]"
     },
     {
@@ -62,7 +62,7 @@
       "description": "bearing measured anticlockwise",
       "compiled": true,
       "killed": true,
-      "seconds": 4.2,
+      "seconds": 2.9,
       "first_failure": "FAILED tests/test_exports.py::test_setout_table_every_20m"
     },
     {
@@ -71,7 +71,7 @@
       "description": "projection Newton step with the wrong derivative",
       "compiled": true,
       "killed": true,
-      "seconds": 7.1,
+      "seconds": 5.6,
       "first_failure": "FAILED tests/test_geometry.py::test_projection_round_trip"
     },
     {
@@ -80,7 +80,7 @@
       "description": "TS placed on the wrong side of the PI",
       "compiled": true,
       "killed": true,
-      "seconds": 4.3,
+      "seconds": 2.8,
       "first_failure": "FAILED tests/test_fit.py::test_detect_finds_both_curves_with_their_turn_and_deflection"
     },
     {
@@ -89,7 +89,7 @@
       "description": "segmentation: deflection sign flipped",
       "compiled": true,
       "killed": true,
-      "seconds": 4.3,
+      "seconds": 2.8,
       "first_failure": "FAILED tests/test_fit.py::test_detect_finds_both_curves_with_their_turn_and_deflection"
     },
     {
@@ -98,7 +98,7 @@
       "description": "profile picks the worst clothoid length",
       "compiled": true,
       "killed": true,
-      "seconds": 6.8,
+      "seconds": 5.6,
       "first_failure": "FAILED tests/test_fit.py::test_clean_synthetic_recovers_radii_and_transitions"
     },
     {
@@ -107,7 +107,7 @@
       "description": "lateral offset sign flipped (right = +)",
       "compiled": true,
       "killed": true,
-      "seconds": 7.0,
+      "seconds": 6.0,
       "first_failure": "FAILED tests/test_geometry.py::test_projection_round_trip"
     },
     {
@@ -116,7 +116,7 @@
       "description": "densify leaves gaps longer than the step",
       "compiled": true,
       "killed": true,
-      "seconds": 4.3,
+      "seconds": 3.1,
       "first_failure": "FAILED tests/test_fit.py::test_densify_keeps_vertices_and_limits_gaps"
     },
     {
@@ -125,7 +125,7 @@
       "description": "equilibrium cant linear in speed",
       "compiled": true,
       "killed": true,
-      "seconds": 3.9,
+      "seconds": 2.8,
       "first_failure": "FAILED tests/test_design.py::test_equilibrium_cant_hand_values"
     },
     {
@@ -134,7 +134,7 @@
       "description": "applied cant rounded to nearest 5 mm instead of up",
       "compiled": true,
       "killed": true,
-      "seconds": 3.9,
+      "seconds": 2.8,
       "first_failure": "FAILED tests/test_design.py::test_applied_cant_rounds_up_in_5mm_steps"
     },
     {
@@ -143,7 +143,7 @@
       "description": "lateral acceleration divided by the gauge, not the 1500 mm track centres",
       "compiled": true,
       "killed": true,
-      "seconds": 3.9,
+      "seconds": 2.8,
       "first_failure": "FAILED tests/test_design.py::test_lateral_acceleration_formula"
     },
     {
@@ -152,7 +152,7 @@
       "description": "deficiency-rate term uses the cant-rate limit",
       "compiled": true,
       "killed": true,
-      "seconds": 7.4,
+      "seconds": 6.2,
       "first_failure": "FAILED tests/test_round2.py::test_deficiency_term_uses_its_own_rate_limit"
     },
     {
@@ -161,7 +161,7 @@
       "description": "speed bound ignores the cant actually applied",
       "compiled": true,
       "killed": true,
-      "seconds": 3.9,
+      "seconds": 2.7,
       "first_failure": "FAILED tests/test_design.py::test_permissible_speed_is_feasible_and_maximal[420-90-desirable]"
     },
     {
@@ -170,7 +170,7 @@
       "description": "a curve with one short transition still treated as transitioned",
       "compiled": true,
       "killed": true,
-      "seconds": 7.3,
+      "seconds": 6.4,
       "first_failure": "FAILED tests/test_round2.py::test_one_short_transition_makes_the_curve_untransitioned"
     },
     {
@@ -179,7 +179,7 @@
       "description": "absolute limit set uses the Maximum applied cant",
       "compiled": true,
       "killed": true,
-      "seconds": 7.4,
+      "seconds": 6.1,
       "first_failure": "FAILED tests/test_round2.py::test_limit_sets_are_the_cdc_values"
     },
     {
@@ -188,7 +188,7 @@
       "description": "LandXML points written easting northing",
       "compiled": true,
       "killed": true,
-      "seconds": 4.2,
+      "seconds": 3.1,
       "first_failure": "FAILED tests/test_exports.py::test_landxml_writer_round_trip_on_a_known_alignment"
     },
     {
@@ -197,7 +197,7 @@
       "description": "LandXML Curve rotation inverted",
       "compiled": true,
       "killed": true,
-      "seconds": 4.1,
+      "seconds": 3.1,
       "first_failure": "FAILED tests/test_exports.py::test_landxml_writer_round_trip_on_a_known_alignment"
     },
     {
@@ -206,7 +206,7 @@
       "description": "Spiral radiusStart/radiusEnd swapped",
       "compiled": true,
       "killed": true,
-      "seconds": 4.2,
+      "seconds": 3.6,
       "first_failure": "FAILED tests/test_exports.py::test_landxml_writer_round_trip_on_a_known_alignment"
     },
     {
@@ -215,7 +215,7 @@
       "description": "reader: arc start heading reversed",
       "compiled": true,
       "killed": true,
-      "seconds": 4.1,
+      "seconds": 3.4,
       "first_failure": "FAILED tests/test_exports.py::test_landxml_stationing_is_continuous"
     },
     {
@@ -224,7 +224,7 @@
       "description": "DXF arc angles swapped for the wrong turn direction",
       "compiled": true,
       "killed": true,
-      "seconds": 7.4,
+      "seconds": 6.8,
       "first_failure": "FAILED tests/test_round2.py::test_dxf_writer_round_trip_both_turn_directions"
     },
     {
@@ -233,7 +233,7 @@
       "description": "set-out table: maths angle instead of bearing",
       "compiled": true,
       "killed": true,
-      "seconds": 7.5,
+      "seconds": 6.3,
       "first_failure": "FAILED tests/test_round2.py::test_setout_rows_bearings_on_a_known_alignment"
     },
     {
@@ -242,7 +242,7 @@
       "description": "README values allowed from any file",
       "compiled": true,
       "killed": true,
-      "seconds": 7.0,
+      "seconds": 5.9,
       "first_failure": "FAILED tests/test_readme.py::test_placeholders_only_read_results"
     },
     {
@@ -251,7 +251,7 @@
       "description": "profile interval threshold doubled",
       "compiled": true,
       "killed": true,
-      "seconds": 7.3,
+      "seconds": 6.7,
       "first_failure": "FAILED tests/test_round2.py::test_profile_interval_threshold"
     },
     {
@@ -260,7 +260,7 @@
       "description": "curve matching ignores the turn direction",
       "compiled": true,
       "killed": true,
-      "seconds": 7.5,
+      "seconds": 6.6,
       "first_failure": "FAILED tests/test_round2.py::test_curve_matching_respects_turn_direction"
     },
     {
@@ -269,7 +269,7 @@
       "description": "direction of travel read backwards (tracks swapped)",
       "compiled": true,
       "killed": true,
-      "seconds": 7.4,
+      "seconds": 6.6,
       "first_failure": "FAILED tests/test_results.py::test_segment_matches_the_snapshot"
     },
     {
@@ -278,7 +278,7 @@
       "description": "segment cut at the last station instead of beyond it",
       "compiled": true,
       "killed": true,
-      "seconds": 6.9,
+      "seconds": 5.2,
       "first_failure": "FAILED tests/test_results.py::test_segment_matches_the_snapshot"
     }
   ]

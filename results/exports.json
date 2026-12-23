@@ -5,16 +5,16 @@
     "schema_sha256": "f4f732341970a923943f94592a3fde0838534515d564a699761e85420fad4d77",
     "valid": true,
     "errors": [],
-    "elements": 61,
-    "lines": 26,
+    "elements": 60,
+    "lines": 25,
     "spirals": 10,
     "curves": 25,
-    "readback_max_position_difference_mm": 0.0016,
-    "readback_length_difference_mm": 0.001
+    "readback_max_position_difference_mm": 0.0032,
+    "readback_length_difference_mm": 0.0026
   },
   "dxf": {
     "file": "exports/ewl_tuas_link_pioneer_eb.dxf",
-    "lines": 26,
+    "lines": 25,
     "arcs": 25,
     "spiral_polylines": 10,
     "insunits": 6
@@ -30,8 +30,8 @@
   },
   "dgn": {
     "file": "exports/ewl_tuas_link_pioneer_eb.dgn",
-    "features": 61,
-    "features_read_back": 61,
+    "features": 60,
+    "features_read_back": 60,
     "note": "written with GDAL's DGN (v7) driver via pyogrio and read back with it; not opened in any other software"
   }
 }

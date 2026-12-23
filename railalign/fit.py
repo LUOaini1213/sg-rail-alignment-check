@@ -352,7 +352,11 @@ class FitResult:
     success: bool
     nfev: int
     message: str
-    start_ls: float = float("nan")
+
+    @property
+    def overlap_m(self):
+        """Largest overlap of neighbouring elements (m), 0.0 if there is none."""
+        return max([0.0] + [-v for v in self.layout.infeasibility])
 
     @property
     def alignment(self):
@@ -415,7 +419,7 @@ def solve(problem, v0=None, sparse=True, max_nfev=300, dense_cov=True, rounds=4,
     else:
         J = res.jac[:m].toarray() if hasattr(res.jac, "toarray") else np.asarray(res.jac)[:m]
     cov = sigma0 ** 2 * np.linalg.pinv(J.T @ J)
-    feasible = all(val > -1e-6 for val in lay.infeasibility)
+    feasible = all(val > -C.OVERLAP_TOL_M for val in lay.infeasibility)
     return FitResult(problem, v, lay, off, sta, cov, sigma0, bool(res.status > 0 and feasible), int(nfev), str(res.message))
 
 
@@ -493,12 +497,12 @@ def local_profile(base, i, vx, vy, grid=C.LS_GRID_M, window=C.PROFILE_WINDOW_M):
             if 0 <= k < n:
                 loc.free[2 * k] = loc.free[2 * k + 1] = True
         loc.free[prob.i_logr + i] = True
-        res = solve(loc, sparse=False, dense_cov=False)
+        res = solve(loc, sparse=False, dense_cov=False, max_nfev=C.PROFILE_MAX_NFEV)
         _, ov = res.alignment.project(vx[mv], vy[mv])
         rows.append({"curve": prob.names[i], "ls_m": float(L), "radius_m": res.curves[i].radius,
                      "ssr_line_m2": res.ssr, "n_line_points": int(m.sum()),
                      "ssr_vertices_m2": float(np.sum(ov ** 2)), "n_vertices": int(mv.sum()),
-                     "feasible": res.success})
+                     "overlap_mm": 1000.0 * res.overlap_m, "feasible": res.success})
     return rows
 
 
@@ -539,7 +543,31 @@ def reconstruct(x, y, sigma=C.SEG_SIGMA_M, data_step=C.FIT_DATA_STEP_M, names=No
     prob.fixed_values = skel.full.copy()
     hold_spirals(prob, [chosen[i] for i in range(n)])
     final = solve(prob, dense_cov=dense_cov)
+    if 0.0 < final.overlap_m < C.OVERLAP_TOL_M:
+        for i, R in enumerate(close_overlaps(final.pis, final.curves, [r.major for r in regions])):
+            if not regions[i].major:
+                prob.fix(prob.i_logr + i, math.log(R))
+        final.layout = prob.layout(final.v)
+        final.stations, final.offsets = final.alignment.project(prob.x, prob.y)
     return regions, final, profiles
+
+
+def close_overlaps(pis, curves, major):
+    """Remove the small overlaps left by the soft penalty: the radius of an adjacent minor curve
+    (an assumed value) is reduced just enough for its tangent length to fit. Returns new radii."""
+    radii = [c.radius for c in curves]
+    for _ in range(20):
+        lay = G.build(pis, [G.Curve(R, c.ls_in, c.ls_out, c.name) for R, c in zip(radii, curves)], clamp=True)
+        gaps = [(i, t) for i, t in enumerate(lay.tangent_lengths) if t < 0.0]
+        if not gaps:
+            break
+        for i, t in gaps:
+            near = [j for j in (i - 1, i) if 0 <= j < len(curves) and not major[j]]
+            if near:
+                j = max(near, key=lambda q: lay.curve_layouts[q].t_in)
+                # plain arc: tangent length ~ radius; the 1e-10 m left is below build()'s minimum element length
+                radii[j] *= 1.0 - (1e-10 - t) / lay.curve_layouts[j].t_in
+    return radii
 
 
 def refit_with_data(base, px, py, data_step=C.FIT_DATA_STEP_M, dense_cov=False, tol=C.MC_TOL):
