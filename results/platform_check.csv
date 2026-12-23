@@ -1,3 +1,3 @@
 station,osm_platform_ways,platform_start_m,platform_end_m,platform_length_m,gap_to_curve_before_m,gap_to_curve_after_m,curved_elements_within_clearance,straight_with_clearance
-Joo Koon (EW29),463076564 463076565,6828.3527,6961.7159,133.3632,19.7896,55.3308,C17.C,False
-Pioneer (EW28),463076567 463076568,9479.5947,9613.6093,134.0146,36.3243,21.5546,,True
+Joo Koon (EW29),463076564 463076565,6828.3437,6961.7071,133.3634,20.0377,54.9759,,True
+Pioneer (EW28),463076567 463076568,9479.5687,9613.5833,134.0146,36.4726,21.5327,,True

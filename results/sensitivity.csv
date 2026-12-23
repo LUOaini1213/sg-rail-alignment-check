@@ -1,57 +1,57 @@
 variant,curve,matched,radius_m,delta_radius_m,curves_detected,major_curves_detected,vertex_rms_m
-segmentation sigma 15 m,C1,True,349.2912,-0.153,29,7,0.5443
-segmentation sigma 15 m,C9,True,350.3958,-0.2774,29,7,0.5443
-segmentation sigma 15 m,C15,True,338.4164,-3.0569,29,7,0.5443
-segmentation sigma 15 m,C20,True,347.6959,0.4515,29,7,0.5443
-segmentation sigma 15 m,C21,True,499.8194,96.5955,29,7,0.5443
-segmentation sigma 15 m,C23,True,447.9552,41.4711,29,7,0.5443
-segmentation sigma 15 m,C24,True,515.9349,35.2485,29,7,0.5443
-segmentation sigma 50 m,C1,True,349.2634,-0.1808,13,6,1.3845
-segmentation sigma 50 m,C9,True,352.6113,1.938,13,6,1.3845
-segmentation sigma 50 m,C15,True,332.7555,-8.7178,13,6,1.3845
-segmentation sigma 50 m,C20,True,351.2122,3.9678,13,6,1.3845
-segmentation sigma 50 m,C21,True,420.6306,17.4067,13,6,1.3845
-segmentation sigma 50 m,C23,True,573.87,167.3858,13,6,1.3845
-segmentation sigma 50 m,C24,False,,,13,6,1.3845
-fit to OSM line densified to 10 m,C1,True,346.3751,-3.0691,25,7,0.5526
-fit to OSM line densified to 10 m,C9,True,350.8421,0.1688,25,7,0.5526
-fit to OSM line densified to 10 m,C15,True,342.5268,1.0535,25,7,0.5526
-fit to OSM line densified to 10 m,C20,True,347.0057,-0.2386,25,7,0.5526
-fit to OSM line densified to 10 m,C21,True,390.8825,-12.3414,25,7,0.5526
-fit to OSM line densified to 10 m,C23,True,413.2555,6.7714,25,7,0.5526
-fit to OSM line densified to 10 m,C24,True,485.1334,4.4471,25,7,0.5526
-minor-curve radius assumed 2000 m,C1,True,349.4668,0.0226,25,7,0.5427
-minor-curve radius assumed 2000 m,C9,True,350.6353,-0.038,25,7,0.5427
-minor-curve radius assumed 2000 m,C15,True,341.1963,-0.277,25,7,0.5427
-minor-curve radius assumed 2000 m,C20,True,347.1781,-0.0663,25,7,0.5427
-minor-curve radius assumed 2000 m,C21,True,402.871,-0.3529,25,7,0.5427
-minor-curve radius assumed 2000 m,C23,True,406.4707,-0.0135,25,7,0.5427
-minor-curve radius assumed 2000 m,C24,True,480.4882,-0.1982,25,7,0.5427
-other track (westbound),C1,True,349.1099,-0.3343,20,6,0.749
-other track (westbound),C9,True,354.0458,3.3725,20,6,0.749
-other track (westbound),C15,True,331.0169,-10.4564,20,6,0.749
-other track (westbound),C20,True,353.0875,5.8431,20,6,0.749
-other track (westbound),C21,True,456.6087,53.3848,20,6,0.749
-other track (westbound),C23,True,484.73,78.2458,20,6,0.749
-other track (westbound),C24,False,,,20,6,0.749
-"curvature plateau, sigma 15 m (no fit)",C1,True,300.7219,-48.7223,29,7,
-"curvature plateau, sigma 15 m (no fit)",C9,True,311.6465,-39.0268,29,7,
-"curvature plateau, sigma 15 m (no fit)",C15,True,328.2855,-13.1878,29,7,
-"curvature plateau, sigma 15 m (no fit)",C20,True,262.1717,-85.0726,29,7,
-"curvature plateau, sigma 15 m (no fit)",C21,True,356.6875,-46.5364,29,7,
-"curvature plateau, sigma 15 m (no fit)",C23,True,293.6533,-112.8309,29,7,
-"curvature plateau, sigma 15 m (no fit)",C24,True,414.2174,-66.469,29,7,
-"curvature plateau, sigma 25 m (no fit)",C1,True,323.7893,-25.6549,25,7,
-"curvature plateau, sigma 25 m (no fit)",C9,True,341.4817,-9.1916,25,7,
-"curvature plateau, sigma 25 m (no fit)",C15,True,338.8242,-2.6491,25,7,
-"curvature plateau, sigma 25 m (no fit)",C20,True,318.8491,-28.3952,25,7,
-"curvature plateau, sigma 25 m (no fit)",C21,True,403.1615,-0.0624,25,7,
-"curvature plateau, sigma 25 m (no fit)",C23,True,367.2555,-39.2286,25,7,
-"curvature plateau, sigma 25 m (no fit)",C24,True,526.8591,46.1728,25,7,
-"curvature plateau, sigma 50 m (no fit)",C1,True,345.3487,-4.0955,13,6,
-"curvature plateau, sigma 50 m (no fit)",C9,True,347.6861,-2.9872,13,6,
-"curvature plateau, sigma 50 m (no fit)",C15,True,346.7471,5.2738,13,6,
-"curvature plateau, sigma 50 m (no fit)",C20,True,336.8957,-10.3486,13,6,
-"curvature plateau, sigma 50 m (no fit)",C21,True,492.0784,88.8545,13,6,
-"curvature plateau, sigma 50 m (no fit)",C23,True,416.9878,10.5036,13,6,
-"curvature plateau, sigma 50 m (no fit)",C24,True,416.9878,-63.6986,13,6,
+segmentation sigma 15 m,C1,True,349.2659,-0.1786,29,7,0.5433
+segmentation sigma 15 m,C9,True,349.3127,-0.0745,29,7,0.5433
+segmentation sigma 15 m,C15,True,338.4258,-3.136,29,7,0.5433
+segmentation sigma 15 m,C20,True,345.8575,0.1797,29,7,0.5433
+segmentation sigma 15 m,C21,True,486.3112,80.835,29,7,0.5433
+segmentation sigma 15 m,C23,True,447.9401,41.4642,29,7,0.5433
+segmentation sigma 15 m,C24,True,514.8159,35.0387,29,7,0.5433
+segmentation sigma 50 m,C1,True,349.2606,-0.1839,13,6,1.3747
+segmentation sigma 50 m,C9,True,350.1208,0.7336,13,6,1.3747
+segmentation sigma 50 m,C15,True,332.8429,-8.7189,13,6,1.3747
+segmentation sigma 50 m,C20,True,349.5725,3.8947,13,6,1.3747
+segmentation sigma 50 m,C21,True,425.6158,20.1395,13,6,1.3747
+segmentation sigma 50 m,C23,True,573.8465,167.3705,13,6,1.3747
+segmentation sigma 50 m,C24,False,,,13,6,1.3747
+fit to OSM line densified to 10 m,C1,True,346.3741,-3.0705,25,7,0.553
+fit to OSM line densified to 10 m,C9,True,347.8899,-1.4974,25,7,0.553
+fit to OSM line densified to 10 m,C15,True,343.4757,1.9139,25,7,0.553
+fit to OSM line densified to 10 m,C20,True,344.8114,-0.8663,25,7,0.553
+fit to OSM line densified to 10 m,C21,True,393.3308,-12.1454,25,7,0.553
+fit to OSM line densified to 10 m,C23,True,413.2514,6.7754,25,7,0.553
+fit to OSM line densified to 10 m,C24,True,484.96,5.1827,25,7,0.553
+minor-curve radius assumed 2000 m,C1,True,349.467,0.0225,25,7,0.54
+minor-curve radius assumed 2000 m,C9,True,349.3667,-0.0205,25,7,0.54
+minor-curve radius assumed 2000 m,C15,True,341.2681,-0.2937,25,7,0.54
+minor-curve radius assumed 2000 m,C20,True,345.6293,-0.0485,25,7,0.54
+minor-curve radius assumed 2000 m,C21,True,405.4656,-0.0106,25,7,0.54
+minor-curve radius assumed 2000 m,C23,True,406.4523,-0.0236,25,7,0.54
+minor-curve radius assumed 2000 m,C24,True,481.278,1.5007,25,7,0.54
+other track (westbound),C1,True,349.1094,-0.3351,20,6,0.7582
+other track (westbound),C9,True,351.9895,2.6023,20,6,0.7582
+other track (westbound),C15,True,331.099,-10.4628,20,6,0.7582
+other track (westbound),C20,True,351.3771,5.6994,20,6,0.7582
+other track (westbound),C21,True,435.3425,29.8662,20,6,0.7582
+other track (westbound),C23,True,484.7222,78.2462,20,6,0.7582
+other track (westbound),C24,False,,,20,6,0.7582
+"curvature plateau, sigma 15 m (no fit)",C1,True,300.7219,-48.7226,29,7,
+"curvature plateau, sigma 15 m (no fit)",C9,True,311.6465,-37.7408,29,7,
+"curvature plateau, sigma 15 m (no fit)",C15,True,328.2855,-13.2763,29,7,
+"curvature plateau, sigma 15 m (no fit)",C20,True,262.1717,-83.5061,29,7,
+"curvature plateau, sigma 15 m (no fit)",C21,True,356.6875,-48.7887,29,7,
+"curvature plateau, sigma 15 m (no fit)",C23,True,293.6533,-112.8226,29,7,
+"curvature plateau, sigma 15 m (no fit)",C24,True,414.2174,-65.5599,29,7,
+"curvature plateau, sigma 25 m (no fit)",C1,True,323.7893,-25.6553,25,7,
+"curvature plateau, sigma 25 m (no fit)",C9,True,341.4817,-7.9055,25,7,
+"curvature plateau, sigma 25 m (no fit)",C15,True,338.8242,-2.7376,25,7,
+"curvature plateau, sigma 25 m (no fit)",C20,True,318.8491,-26.8286,25,7,
+"curvature plateau, sigma 25 m (no fit)",C21,True,403.1615,-2.3147,25,7,
+"curvature plateau, sigma 25 m (no fit)",C23,True,367.2555,-39.2204,25,7,
+"curvature plateau, sigma 25 m (no fit)",C24,True,526.8591,47.0819,25,7,
+"curvature plateau, sigma 50 m (no fit)",C1,True,345.3487,-4.0958,13,6,
+"curvature plateau, sigma 50 m (no fit)",C9,True,347.6861,-1.7011,13,6,
+"curvature plateau, sigma 50 m (no fit)",C15,True,346.7471,5.1852,13,6,
+"curvature plateau, sigma 50 m (no fit)",C20,True,336.8957,-8.7821,13,6,
+"curvature plateau, sigma 50 m (no fit)",C21,True,492.0784,86.6021,13,6,
+"curvature plateau, sigma 50 m (no fit)",C23,True,416.9878,10.5119,13,6,
+"curvature plateau, sigma 50 m (no fit)",C24,False,,,13,6,

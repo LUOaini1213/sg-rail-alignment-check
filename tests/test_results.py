@@ -61,8 +61,9 @@ def test_chosen_clothoid_is_the_profile_minimum_and_inside_its_interval():
     prof = load_csv("results/transition_profiles.csv")
     thr = load_json("results/fit_summary.json")["profile_chi2_threshold_m2"]
     offs = np.array([float(r["offset_m"]) for r in load_csv("results/vertex_offsets.csv")])
-    # threshold = chi-square(1 dof, 95 %) x mean squared vertex offset
-    assert thr == pytest.approx(3.841458820694124 * np.mean(offs ** 2), abs=2e-3)
+    # threshold = chi-square(1 dof, 95 %) x residual variance (vertices minus fitted parameters)
+    dof = len(offs) - load_json("results/fit_summary.json")["free_parameters"]
+    assert thr == pytest.approx(3.841458820694124 * np.sum(offs ** 2) / dof, abs=2e-3)
     for c in majors():
         rows = [r for r in prof if r["curve"] == c["curve"]]
         assert [float(r["ls_m"]) for r in rows] == [float(v) for v in C.LS_GRID_M]
@@ -79,6 +80,36 @@ def test_chosen_clothoid_is_the_profile_minimum_and_inside_its_interval():
         assert float(c["radius_over_clothoid_range_max_m"]) == pytest.approx(max(radii), abs=1e-3)
         for r in rows:
             assert (r["in_95_interval"] == "True") == (r in ok and float(r["ssr_vertices_m2"]) <= smin + thr)
+
+
+def test_accepted_refits_overlap_by_at_most_the_tolerance():
+    """The overlap penalty is soft: micrometre overlaps must not decide which re-fits count."""
+    summ = load_json("results/fit_summary.json")
+    tol = summ["settings"]["overlap_tolerance_mm"]
+    assert tol == pytest.approx(1000.0 * C.OVERLAP_TOL_M) and tol / 1000.0 <= 0.011 * summ["vertex_offset_rms_m"]
+    for r in load_csv("results/transition_profiles.csv"):
+        assert (r["feasible"] == "True") == (float(r["overlap_mm"]) < tol), r
+    mc = load_csv("results/monte_carlo.csv")
+    assert all(float(r["overlap_mm"]) < tol for r in mc if r["converged"] == "True")
+    ok = {r["seed"] for r in mc if r["converged"] == "True"}
+    assert summ["monte_carlo_converged"] == len(ok)
+    assert summ["monte_carlo_sigma_m"] == pytest.approx(summ["sigma0_m"], abs=1e-4)
+
+
+def test_well_determined_curves_hold_in_every_refit_variant():
+    """A curve is called well determined only if no clothoid length, processing choice or the
+    other track moves its radius by more than 10 %."""
+    s = load_json("results/summary.json")
+    sens = [r for r in load_csv("results/sensitivity.csv") if "no fit" not in r["variant"]]
+    good = []
+    for c in majors():
+        R = float(c["radius_m"])
+        rows = [r for r in sens if r["curve"] == c["curve"]]
+        span = float(c["radius_over_clothoid_range_max_m"]) - float(c["radius_over_clothoid_range_min_m"])
+        if span <= 0.1 * R and all(r["matched"] == "True" and abs(float(r["radius_m"]) - R) <= 0.1 * R for r in rows):
+            good.append(c["curve"])
+    assert s["well_determined_curves"] == ", ".join(good)
+    assert s["sensitivity_fit_choices_max_abs_dr_well_m"] <= 0.1 * s["well_determined_radius_max_m"]
 
 
 def test_monte_carlo_percentiles_recomputed():

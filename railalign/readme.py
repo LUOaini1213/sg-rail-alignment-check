@@ -156,7 +156,8 @@ def table_design():
         out.append([r["curve"], _f(r["radius_m"]), r["radius_check"],
                     "%s (%s - %s)" % (_f(r["speed_radius_kmh"]), _f(r["speed_radius_mc_low_kmh"]), _f(r["speed_radius_mc_high_kmh"])),
                     "%s - %s" % (_f(r["speed_radius_clothoid_range_low_kmh"]), _f(r["speed_radius_clothoid_range_high_kmh"])),
-                    _f(a["speed_radius_kmh"]), _f(r["transition_needed_m"], ".0f"), _f(r["clothoid_95_high_m"], ".0f"),
+                    _f(a["speed_radius_kmh"]), _f(r["transition_needed_m"], ".0f"),
+                    _f(r["clothoid_95_high_m"], ".0f") + ("+" if float(r["clothoid_95_high_m"]) >= max(C.LS_GRID_M) else ""),
                     _f(r["speed_with_95_high_clothoid_kmh"])])
     return _md(["Curve", "R (m)", "R vs CDC cl. 2.2.1.7", "Speed by radius, Maximum limits (km/h; Monte Carlo range)",
                 "... over the R range of the plausible clothoids (km/h)", "Speed by radius, Absolute limits (km/h)",

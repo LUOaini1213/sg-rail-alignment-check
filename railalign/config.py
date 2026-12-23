@@ -50,6 +50,9 @@ PI_MOVE_MAX_M = 25.0           # a PI may move at most this far (per axis) from 
 FIT_DATA_STEP_M = 0.0          # 0: fit the OSM vertices (mapped points); > 0: the OSM line densified to this spacing
 SAMPLE_STEP_M = 1.0            # dense sampling of the alignment for distance evaluation
 FIT_TOL = 1e-10                # least-squares stopping tolerance (xtol = ftol = gtol), baseline and variants
+PROFILE_MAX_NFEV = 3000        # evaluation limit of one local profile re-fit (the C9 valley needs over 1000)
+OVERLAP_TOL_M = 0.005          # neighbouring elements may overlap by up to this in an accepted re-fit (1 % of the
+                               # vertex RMS; the overlap penalty is soft and leaves micrometres to fractions of a mm)
 MC_TOL = 1e-6                  # ... for the Monte Carlo re-fits (start from the baseline solution; radii need ~0.1 m)
 
 # sensitivity study
@@ -59,7 +62,8 @@ MONTE_CARLO_RUNS = 8                       # reduced for time (see README limita
 MC_PERCENTILES = (2.5, 97.5)               # reported Monte Carlo range
 PROFILE_CONFIDENCE = 0.95                  # chi-square (1 dof) level for the clothoid-length profile
 RESIDUAL_PERCENTILE = 95                   # reported percentile of |vertex offset|
-POORLY_DETERMINED_REL = 0.10               # a radius is 'poorly determined' if it moves more than this over the plausible clothoid lengths
+POORLY_DETERMINED_REL = 0.10               # a radius is 'poorly determined' if it moves more than this over the plausible clothoid
+                                           # lengths, or in any re-fit variant (segmentation, data points, minor radius, other track)
 MONTE_CARLO_SEED = 20261109
 
 # ---------------------------------------------------------------- design check

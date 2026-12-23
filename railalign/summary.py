@@ -37,13 +37,18 @@ def build():
     half = (_f(major, "radius_mc_p97_5_m") - _f(major, "radius_mc_p2_5_m")) / 2.0
     lo, hi = _f(major, "clothoid_95_low_m"), _f(major, "clothoid_95_high_m")
     span = _f(major, "radius_over_clothoid_range_max_m") - _f(major, "radius_over_clothoid_range_min_m")
-    poor = [r["curve"] for r, sp, rr in zip(major, span, R) if sp > C.POORLY_DETERMINED_REL * rr]
-    good = [r["curve"] for r, sp, rr in zip(major, span, R) if sp <= C.POORLY_DETERMINED_REL * rr]
+    # re-fit variants: change of each radius when one processing choice (or the track) is changed; no match = inf
+    refit = {r["curve"]: [float(s["delta_radius_m"]) if s["matched"] == "True" else np.inf for s in sens
+                          if s["curve"] == r["curve"] and not s["variant"].startswith("curvature plateau")] for r in major}
+    moves = [max([sp] + [abs(d) for d in refit[r["curve"]]]) for r, sp in zip(major, span)]
+    poor = [r["curve"] for r, mv, rr in zip(major, moves, R) if mv > C.POORLY_DETERMINED_REL * rr]
+    good = [r["curve"] for r, mv, rr in zip(major, moves, R) if mv <= C.POORLY_DETERMINED_REL * rr]
     Rg = np.array([float(r["radius_m"]) for r in major if r["curve"] in good])
     from .design import load_criteria
     rlim = load_criteria()["radius_min_m"]["mainline_aboveground"]
-    # largest radius each curve could have: Monte Carlo upper percentile or any plausible clothoid length
+    # largest radius each curve could have: Monte Carlo upper percentile, any plausible clothoid length, any re-fit variant
     r_upper = np.maximum(_f(major, "radius_mc_p97_5_m"), _f(major, "radius_over_clothoid_range_max_m"))
+    r_upper = np.maximum(r_upper, [rr + max(refit[r["curve"]]) for r, rr in zip(major, R)])
     robust_below = [r["curve"] for r, ru in zip(major, r_upper) if ru < rlim["absolute_minimum"]]
 
     def sel(form, level):
@@ -111,6 +116,8 @@ def build():
         "plateau": plateau,
         "speed_radius_desirable_min_kmh": float(_f(sel("concrete", "desirable"), "speed_radius_kmh").min()),
         "speed_radius_desirable_max_kmh": float(_f(sel("concrete", "desirable"), "speed_radius_kmh").max()),
+        "speed_radius_desirable_well_min_kmh": min((float(r["speed_radius_kmh"]) for r in sel("concrete", "desirable") if r["curve"] in good), default=None),
+        "speed_radius_desirable_well_max_kmh": max((float(r["speed_radius_kmh"]) for r in sel("concrete", "desirable") if r["curve"] in good), default=None),
         "speed_radius_absolute_min_kmh": float(_f(sel("concrete", "absolute"), "speed_radius_kmh").min()),
         "speed_radius_absolute_max_kmh": float(_f(sel("concrete", "absolute"), "speed_radius_kmh").max()),
         "speed_radius_ballasted_desirable_min_kmh": float(_f(sel("ballasted", "desirable"), "speed_radius_kmh").min()),

@@ -4,7 +4,7 @@ import math
 import pytest
 
 from railalign import design as D
-from railalign import exports, pipeline
+from railalign import exports, fit, pipeline
 from railalign import geometry as G
 
 CRIT = D.load_criteria()
@@ -74,3 +74,23 @@ def test_curve_matching_respects_turn_direction():
     cand = [{"x": 5.0, "y": 0.0, "sign": -1}, {"x": 40.0, "y": 0.0, "sign": 1}]
     assert pipeline.match_curves(ref, cand) == {"C1": 1}
     assert pipeline.match_curves(ref, cand[:1]) == {"C1": None}
+
+
+def test_curve_matching_is_one_to_one():
+    ref = [{"name": "C1", "x": 0.0, "y": 0.0, "sign": 1}, {"name": "C2", "x": 60.0, "y": 0.0, "sign": 1}]
+    cand = [{"x": 50.0, "y": 0.0, "sign": 1}]             # one merged curve near both
+    assert pipeline.match_curves(ref, cand) == {"C1": None, "C2": 0}
+
+
+def test_close_overlaps_fits_minor_arcs_and_leaves_major_curves_alone():
+    a = math.radians(2.0)
+    t = 1000.0 * math.tan(a / 2.0)                        # tangent length of a 2 degree arc, R 1000 m
+    d = 2.0 * t - 5e-5                                    # two such arcs overlap by 0.05 mm
+    pis = [(0.0, 0.0), (300.0, 0.0), (300.0 + d * math.cos(a), d * math.sin(a)), (900.0, d * math.sin(a))]
+    curves = [G.Curve(1000.0), G.Curve(1000.0)]
+    assert G.build(pis, curves, clamp=True).infeasibility
+    radii = fit.close_overlaps(pis, curves, [True, False])
+    assert radii[0] == 1000.0 and 999.99 < radii[1] < 1000.0
+    lay = G.build(pis, [G.Curve(R) for R in radii])       # raises if any overlap is left
+    assert 0.0 <= min(lay.tangent_lengths) < 1e-6
+    assert all(e.length > 1e-6 for e in lay.alignment.elements)      # no zero-length tangent for the exports

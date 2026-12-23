@@ -54,11 +54,13 @@ def test_ci_workflow_is_valid_and_offline():
 
 
 def test_no_absolute_local_paths_or_secrets_in_committed_text():
-    pat = re.compile(r"([A-Za-z]:\\Users|[A-Za-z]:/Users|/home/\w+|AppData|api[_-]?key|BEGIN [A-Z ]*PRIVATE KEY)", re.I)
+    pat = re.compile(r"([A-Z]:[\\/]+Users|/[a-z]/Users/|(?<![\w.])/Users/\w|/home/\w+|AppData|api[_-]?key|BEGIN [A-Z ]*PRIVATE KEY)", re.I)
+    for planted in (r"C:\Users\x", "C:" + 2 * "\\" + "Users", "C:/Users/x", "/c/Users/x", "/Users/x", "/home/x"):
+        assert pat.search(planted), planted
     for p in ROOT.rglob("*"):
         if any(part in (".git", ".venv", "__pycache__", ".pytest_cache") for part in p.parts) or not p.is_file():
             continue
-        if p.suffix.lower() in (".png", ".dgn", ".xsd") or p.name == "test_data.py":
+        if p.suffix.lower() == ".xsd" or p.name == "test_data.py":
             continue
         text = p.read_text(encoding="utf-8", errors="ignore")
         assert not pat.search(text), p
@@ -67,4 +69,7 @@ def test_no_absolute_local_paths_or_secrets_in_committed_text():
 def test_licences_present():
     lic = (ROOT / "LICENSE").read_text(encoding="utf-8")
     assert "MIT License" in lic and "2026 LUOaini1213" in lic
+    assert lic.rstrip().endswith("SOFTWARE.")          # nothing appended, so GitHub recognises the licence
+    notice = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+    assert all(s in notice for s in ("ODbL", "LandXML", "Land Transport"))
     assert "ODbL" in (ROOT / "data" / "raw" / "README.md").read_text(encoding="utf-8")

@@ -52,7 +52,7 @@ Clauses used (Chapter 2 sheets 1-10 are PDF pages 31-40):
 | 2.2.3.6 | 38 | rate of change of cant 35 mm/s maximum / 50 mm/s absolute maximum; of cant deficiency 35 / 55 mm/s |
 | 2.2.3.7 | 38 | limiting transition length: desirable max(8VD/1000, VD/(35 x 3.6), VI/(35 x 3.6)); minimum max(5VD/1000, VD/(50 x 3.6), VI/(55 x 3.6)); absolute minimum 20 m |
 | 2.2.4.2 | 40 | chainages to three decimals |
-| 2.2.5.2 | 40 | coordinates to four decimals; fields of the key-point table |
+| 2.2.5.2 | 40 | coordinates to four decimals; fields of the key-point table (cant gradient and rates of change are listed in the clause but not in this table) |
 
 The criteria apply to the design of new MRT works. The section studied is an existing line;
 it is not claimed to have been designed to this revision.

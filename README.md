@@ -26,14 +26,14 @@ appears that does not come from a results file.
 |---|---|
 | Segment | East West Line, eastbound track, Tuas Link (EW33) to just past Pioneer (EW28): 10.03 km, 6 stations; viaduct throughout (OSM `bridge=yes` on every way) |
 | Input | 165 OpenStreetMap vertices (median spacing 34.7 m), snapshot 2026-11-08T19:27:05Z |
-| Fitted alignment | 61 elements: 26 tangents, 10 clothoids, 25 circular arcs (7 main curves, 18 small deflections) |
-| Fit residual | OSM vertices lie 0.50 m RMS from the fitted alignment (95th percentile 1.10 m, max 2.19 m) |
-| Radii of the main curves | 341 - 481 m. Well determined for C1, C9, C15, C20, C23 (341 - 406 m); for C21, C24 the radius moves by more than 10 % with the unknown transition length |
-| Transition lengths | not determinable from OSM: for 6 of 7 main curves the data cannot reject "no transition at all", and for 1 they cannot reject the longest length tried (140 m) |
-| CDC radius limit | 4 of 7 main curves have a fitted radius below the 400 m absolute minimum that the current CDC sets for new above-ground mainline (cl. 2.2.1.7); for 4 (C1, C9, C15, C20) that holds over the whole Monte Carlo range and for every transition length the data allow. The design-check section explains what this does and does not mean |
-| Speed by radius | 81 - 96 km/h with Maximum cant + deficiency, 87 - 103 km/h with the Absolute maximum (concrete track assumed) |
-| LandXML | 61 elements, schema-valid: yes (0 errors); read back to within 0.002 mm |
-| Tests | 79 pytest tests; 30 of 30 deliberate bugs caught (mutation test, below) |
+| Fitted alignment | 60 elements: 25 tangents, 10 clothoids, 25 circular arcs (7 main curves, 18 small deflections) |
+| Fit residual | OSM vertices lie 0.49 m RMS from the fitted alignment (95th percentile 1.10 m, max 2.19 m) |
+| Radii of the main curves | 342 - 480 m. Well determined for C1, C9, C15, C20 (342 - 349 m); for C21, C23, C24 the radius moves by more than 10 % (or the curve is lost) with the unknown transition length, a processing choice or the use of the other track |
+| Transition lengths | not determinable from OSM: for 6 of 7 main curves the data cannot reject "no transition at all", and for 3 they cannot reject the longest length tried (140 m) |
+| CDC radius limit | 4 of 7 main curves have a fitted radius below the 400 m absolute minimum that the current CDC sets for new above-ground mainline (cl. 2.2.1.7); for 4 (C1, C9, C15, C20) that holds over the whole Monte Carlo range, for every transition length the data allow and in every re-fit variant below. The design-check section explains what this does and does not mean |
+| Speed by radius | 81 - 82 km/h for the well-determined curves with Maximum cant + deficiency. All main curves: 81 - 96 km/h with Maximum cant + deficiency, 87 - 103 km/h with the Absolute maximum (concrete track assumed); the upper ends come from curves whose radius is not determined |
+| LandXML | 60 elements, schema-valid: yes (0 errors); read back to within 0.003 mm |
+| Tests | 83 pytest tests; 30 of 30 deliberate bugs caught (mutation test, below) |
 
 ## 1. Data
 
@@ -75,21 +75,22 @@ appears that does not come from a results file.
 
 | Curve | Turn | Deflection (deg) | Radius R (m) | R, Monte Carlo 2.5-97.5 % (m) | Clothoid, best fit (m) | Clothoid lengths not rejected (m) | R over those lengths (m) | Arc length (m) | TS chainage (m) | ST chainage (m) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| C1 | left | 68.2 | 349.4 | 346.7 - 353.3 | 30 | 0 - 90 | 347 - 350 | 385.9 | 528 | 974 |
-| C9 | left | 89.7 | 350.7 | 350.2 - 352.4 | 60 | 0 - 60 | 351 - 351 | 488.8 | 3546 | 4154 |
-| C15 | right | 53.0 | 341.5 | 335.9 - 347.4 | 130 | 70 - 140+ | 339 - 352 | 186.1 | 5328 | 5774 |
-| C20 | left | 72.8 | 347.2 | 346.2 - 351.4 | 60 | 0 - 60 | 347 - 349 | 381.3 | 7635 | 8137 |
-| C21 | right | 20.1 | 403.2 | 359.1 - 460.0 | 0 | 0 - 110 | 309 - 402 | 141.4 | 8177 | 8319 |
-| C23 | right | 39.5 | 406.5 | 399.8 - 413.0 | 10 | 0 - 120 | 387 - 406 | 270.1 | 8931 | 9221 |
-| C24 | right | 10.4 | 480.7 | 127.2 - 613.6 | 0 | 0 - 30 | 204 - 313 | 87.2 | 9356 | 9443 |
+| C1 | left | 68.2 | 349.4 | 346.1 - 354.2 | 30 | 0 - 100 | 346 - 350 | 385.9 | 528 | 974 |
+| C9 | left | 90.4 | 349.4 | 348.8 - 351.7 | 120 | 0 - 140+ | 349 - 351 | 431.0 | 3516 | 4187 |
+| C15 | right | 53.0 | 341.6 | 334.6 - 348.7 | 130 | 50 - 140+ | 339 - 354 | 186.2 | 5328 | 5774 |
+| C20 | left | 73.1 | 345.7 | 344.1 - 350.7 | 90 | 0 - 120 | 341 - 349 | 351.3 | 7621 | 8152 |
+| C21 | right | 20.4 | 405.5 | 333.8 - 459.8 | 0 | 0 - 120 | 309 - 402 | 144.2 | 8175 | 8319 |
+| C23 | right | 39.5 | 406.5 | 397.5 - 414.2 | 10 | 0 - 140+ | 379 - 406 | 270.1 | 8931 | 9221 |
+| C24 | right | 10.4 | 479.8 | 109.1 - 653.5 | 0 | 0 - 100 | 204 - 537 | 87.0 | 9356 | 9443 |
 
-*Monte Carlo:* 8 re-fits after adding Gaussian noise of 0.50 m (the vertex RMS) to every OSM
-vertex, transition lengths held, started from the baseline solution. 0 of the 8 re-fits met the
-solver's convergence test (`results/monte_carlo.csv`, column `converged`); the radii of all
-runs are used as they are, so the range is indicative only. *Clothoid lengths not rejected:* grid lengths whose
+*Monte Carlo:* 8 re-fits after adding Gaussian noise of 0.62 m (the residual
+standard error: sum of squares over vertices minus fitted parameters) to every OSM vertex,
+transition lengths held, started from the baseline solution. 8 of the 8 re-fits
+converged with elements overlapping by no more than 5 mm (`results/monte_carlo.csv`, columns
+`converged` and `overlap_mm`); so few runs make the range indicative only. *Clothoid lengths not rejected:* grid lengths whose
 sum of squared vertex offsets is within the chi-square (1 dof, 95 %) threshold of the best
 ("+": the interval reaches the end of the grid); lengths whose local re-fit was not accepted
-(elements overlapping their neighbours, or the solver stopping early) are left out. *R over those lengths:* the radius re-fitted
+(elements overlapping by more than 5 mm, or the solver stopping early) are left out. *R over those lengths:* the radius re-fitted
 for each of them - radius and transition length trade off against each other, so this range
 is usually the wider and more honest uncertainty. Where the fitted radius lies outside that range,
 the full re-fit settled in a different local minimum from the local profile: the radius of
@@ -104,24 +105,24 @@ matching curve found in that variant.
 
 | Variant (change in R vs baseline, m) | C1 | C9 | C15 | C20 | C21 | C23 | C24 |
 |---|---|---|---|---|---|---|---|
-| segmentation sigma 15 m | -0.2 | -0.3 | -3.1 | +0.5 | +96.6 | +41.5 | +35.2 |
-| segmentation sigma 50 m | -0.2 | +1.9 | -8.7 | +4.0 | +17.4 | +167.4 | n/m |
-| fit to OSM line densified to 10 m | -3.1 | +0.2 | +1.1 | -0.2 | -12.3 | +6.8 | +4.4 |
-| minor-curve radius assumed 2000 m | +0.0 | -0.0 | -0.3 | -0.1 | -0.4 | -0.0 | -0.2 |
-| other track (westbound) | -0.3 | +3.4 | -10.5 | +5.8 | +53.4 | +78.2 | n/m |
-| curvature plateau, sigma 15 m (no fit) | -48.7 | -39.0 | -13.2 | -85.1 | -46.5 | -112.8 | -66.5 |
-| curvature plateau, sigma 25 m (no fit) | -25.7 | -9.2 | -2.6 | -28.4 | -0.1 | -39.2 | +46.2 |
-| curvature plateau, sigma 50 m (no fit) | -4.1 | -3.0 | +5.3 | -10.3 | +88.9 | +10.5 | -63.7 |
+| segmentation sigma 15 m | -0.2 | -0.1 | -3.1 | +0.2 | +80.8 | +41.5 | +35.0 |
+| segmentation sigma 50 m | -0.2 | +0.7 | -8.7 | +3.9 | +20.1 | +167.4 | n/m |
+| fit to OSM line densified to 10 m | -3.1 | -1.5 | +1.9 | -0.9 | -12.1 | +6.8 | +5.2 |
+| minor-curve radius assumed 2000 m | +0.0 | -0.0 | -0.3 | -0.0 | -0.0 | -0.0 | +1.5 |
+| other track (westbound) | -0.3 | +2.6 | -10.5 | +5.7 | +29.9 | +78.2 | n/m |
+| curvature plateau, sigma 15 m (no fit) | -48.7 | -37.7 | -13.3 | -83.5 | -48.8 | -112.8 | -65.6 |
+| curvature plateau, sigma 25 m (no fit) | -25.7 | -7.9 | -2.7 | -26.8 | -2.3 | -39.2 | +47.1 |
+| curvature plateau, sigma 50 m (no fit) | -4.1 | -1.7 | +5.2 | -8.8 | +86.6 | +10.5 | n/m |
 
 * Fit choices (smoothing used for segmentation, fitting the densified OSM line instead of the
   vertices, assumed radius of the small curves) move the radii of the well-determined curves
-  (C1, C9, C15, C20, C23) by at most 167.4 m, and those of C21, C24 by up to
-  97 m.
-* The **other track** is an independent digitisation; for the well-determined curves its
-  radii differ by -10.5 to +78.2 m. Part of that is real (the inner and outer
+  (C1, C9, C15, C20) by at most 8.7 m, and those of C21, C23, C24 by up to
+  167 m.
+* The **other track** is a separately drawn OSM line (whether it was traced independently
+  is not known); for the well-determined curves its radii differ by -10.5 to +5.7 m. Part of that is real (the inner and outer
   tracks of a curve differ by the track spacing), the rest is mapping noise.
 * Reading the radius off the smoothed curvature diagram without fitting is biased by the
-  smoothing: with the heaviest smoothing it is -64 to +89 m off the fitted value.
+  smoothing: with the heaviest smoothing it is -9 to +87 m off the fitted value.
 
 ![Transition-length profiles](figures/transitions.png)
 
@@ -144,13 +145,13 @@ railway. The track form of the viaduct is not known from OSM: concrete track is 
 
 | Curve | R (m) | R vs CDC cl. 2.2.1.7 | Speed by radius, Maximum limits (km/h; Monte Carlo range) | ... over the R range of the plausible clothoids (km/h) | Speed by radius, Absolute limits (km/h) | Clothoid needed for the Maximum-limit speed (m) | Longest clothoid OSM allows (m) | Speed with that clothoid, Maximum limits (km/h) |
 |---|---|---|---|---|---|---|---|---|
-| C1 | 349.4 | below absolute minimum | 81.6 (81.2 - 82.0) | 81.2 - 81.6 | 87.7 | 82 | 90 | 81.6 |
-| C9 | 350.7 | below absolute minimum | 81.7 (81.6 - 81.9) | 81.7 - 81.7 | 87.8 | 82 | 60 | 76.0 |
-| C15 | 341.5 | below absolute minimum | 80.6 (80.0 - 81.3) | 80.3 - 81.8 | 86.7 | 81 | 140 | 80.6 |
-| C20 | 347.2 | below absolute minimum | 81.3 (81.2 - 81.8) | 81.3 - 81.5 | 87.4 | 81 | 60 | 75.7 |
-| C21 | 403.2 | below minimum | 87.6 (82.7 - 93.6) | 76.8 - 87.4 | 94.2 | 88 | 110 | 87.6 |
-| C23 | 406.5 | below minimum | 88.0 (87.2 - 88.7) | 85.8 - 88.0 | 94.6 | 88 | 120 | 88.0 |
-| C24 | 480.7 | below minimum | 95.7 (49.2 - 108.1) | 62.4 - 77.2 | 102.8 | 96 | 30 | 67.2 |
+| C1 | 349.4 | below absolute minimum | 81.6 (81.2 - 82.1) | 81.1 - 81.6 | 87.7 | 82 | 100 | 81.6 |
+| C9 | 349.4 | below absolute minimum | 81.6 (81.5 - 81.8) | 81.5 - 81.7 | 87.7 | 82 | 140+ | 81.6 |
+| C15 | 341.6 | below absolute minimum | 80.6 (79.8 - 81.5) | 80.3 - 82.0 | 86.7 | 81 | 140+ | 80.6 |
+| C20 | 345.7 | below absolute minimum | 81.1 (80.9 - 81.7) | 80.6 - 81.5 | 87.2 | 81 | 120 | 81.1 |
+| C21 | 405.5 | below minimum | 87.9 (79.7 - 93.6) | 76.8 - 87.4 | 94.4 | 88 | 120 | 87.9 |
+| C23 | 406.5 | below minimum | 88.0 (87.0 - 88.8) | 84.9 - 88.0 | 94.6 | 88 | 140+ | 88.0 |
+| C24 | 479.8 | below minimum | 95.6 (45.6 - 111.5) | 62.4 - 101.1 | 102.7 | 96 | 100 | 95.6 |
 
 Equilibrium cant / cant deficiency (I) or excess (E) in mm with an **assumed** applied cant of
 125 mm; "(>Max)" / "(>Abs)" mark deficiencies above the Maximum / Absolute maximum:
@@ -158,12 +159,12 @@ Equilibrium cant / cant deficiency (I) or excess (E) in mm with an **assumed** a
 | Curve | 40 km/h | 50 km/h | 60 km/h | 70 km/h | 80 km/h | 90 km/h | 100 km/h |
 |---|---|---|---|---|---|---|---|
 | C1 | 54 / E 71 | 85 / E 40 | 122 / E 3 | 166 / I 41 | 216 / I 91 | 274 / I 149 (>Abs) | 338 / I 213 (>Abs) |
-| C9 | 54 / E 71 | 84 / E 41 | 121 / E 4 | 165 / I 40 | 216 / I 91 | 273 / I 148 (>Abs) | 337 / I 212 (>Abs) |
-| C15 | 55 / E 70 | 87 / E 38 | 125 / E 0 | 170 / I 45 | 222 / I 97 | 280 / I 155 (>Abs) | 346 / I 221 (>Abs) |
-| C20 | 54 / E 71 | 85 / E 40 | 123 / E 2 | 167 / I 42 | 218 / I 93 | 276 / I 151 (>Abs) | 340 / I 215 (>Abs) |
-| C21 | 47 / E 78 | 73 / E 52 | 106 / E 19 | 144 / I 19 | 188 / I 63 | 237 / I 112 (>Abs) | 293 / I 168 (>Abs) |
+| C9 | 54 / E 71 | 85 / E 40 | 122 / E 3 | 166 / I 41 | 217 / I 92 | 274 / I 149 (>Abs) | 338 / I 213 (>Abs) |
+| C15 | 55 / E 70 | 87 / E 38 | 125 / E 0 | 170 / I 45 | 221 / I 96 | 280 / I 155 (>Abs) | 346 / I 221 (>Abs) |
+| C20 | 55 / E 70 | 85 / E 40 | 123 / E 2 | 168 / I 43 | 219 / I 94 | 277 / I 152 (>Abs) | 342 / I 217 (>Abs) |
+| C21 | 47 / E 78 | 73 / E 52 | 105 / E 20 | 143 / I 18 | 187 / I 62 | 236 / I 111 (>Abs) | 292 / I 167 (>Abs) |
 | C23 | 47 / E 78 | 73 / E 52 | 105 / E 20 | 142 / I 17 | 186 / I 61 | 236 / I 111 (>Abs) | 291 / I 166 (>Abs) |
-| C24 | 39 / E 86 | 61 / E 64 | 89 / E 36 | 120 / E 5 | 157 / I 32 | 199 / I 74 | 246 / I 121 (>Abs) |
+| C24 | 39 / E 86 | 62 / E 63 | 89 / E 36 | 121 / E 4 | 158 / I 33 | 200 / I 75 | 246 / I 121 (>Abs) |
 
 ![Speed each curve would support](figures/speed.png)
 
@@ -172,11 +173,12 @@ Equilibrium cant / cant deficiency (I) or excess (E) in mm with an **assumed** a
 
 | Station | Platform from (m) | to (m) | Gap to curve before (m) | Gap to curve after (m) | Straight incl. clearance |
 |---|---|---|---|---|---|
-| Joo Koon (EW29) | 6828 | 6962 | 19.8 | 55.3 | no (C17.C) |
-| Pioneer (EW28) | 9480 | 9614 | 36.3 | 21.6 | yes |
+| Joo Koon (EW29) | 6828 | 6962 | 20.0 | 55.0 | yes |
+| Pioneer (EW28) | 9480 | 9614 | 36.5 | 21.5 | yes |
 
 The curves next to the platforms are small deflections whose extent depends on the assumed
-radius, so this check is indicative only.
+radius, so this check is indicative only. Joo Koon clears the limit by a few centimetres, much
+less than the uncertainty of the fit: read its "yes" as undecided.
 
 ## 4. Exports (`exports/`)
 
@@ -186,13 +188,13 @@ radius, so this check is indicative only.
 | `ewl_tuas_link_pioneer_eb.dxf` | DXF (metres): tangents as LINE, arcs as ARC, clothoids as polylines, the OSM line, key points and chainage ticks on separate layers |
 | `ewl_tuas_link_pioneer_eb.dgn` | DGN v7 written with GDAL's DGN driver (each element stroked as a line string); read back with GDAL only |
 | `ewl_tuas_link_pioneer_eb_setout_20m.csv` | chainage, easting, northing, bearing and curvature every 20 m (503 rows) |
-| `ewl_tuas_link_pioneer_eb_keypoints.csv` | TS / SC / CS / ST (or TC / CT) points with the fields listed in CDC cl. 2.2.5.2 |
+| `ewl_tuas_link_pioneer_eb_keypoints.csv` | TS / SC / CS / ST (or TC / CT) points with coordinates, bearing, radius, clothoid length, speed by radius and assumed cant (not every field that CDC cl. 2.2.5.2 lists: no cant gradient or rates of change) |
 
 Chainages start at zero at the start of the segment; they are not LTA chainages.
 
 ## 5. Tests and mutation testing
 
-`pytest` runs 79 tests offline on the committed files (network access is blocked
+`pytest` runs 83 tests offline on the committed files (network access is blocked
 inside the test session): clothoid integration against the series in CDC Figure 2.1,
 PI-layout closure and continuity, projection round trips, the cant arithmetic against hand
 calculations, a noise-free synthetic track whose radii and transitions are recovered,
@@ -201,7 +203,7 @@ read-back, re-computation of the results tables, and this README.
 
 `scripts/mutation_test.py` then plants 30 deliberate bugs one at a time in a copy of
 the code (each must compile; the unmodified suite must pass first) and re-runs the
-77 fast tests (left out: the slow re-fit, and the README-render test, since the README quotes
+81 fast tests (left out: the slow re-fit, and the README-render test, since the README quotes
 the report being written). The first round, with the suite as first
 written, caught 23 of 30; the survivors (M16, M18, M19, M24, M25, M27, M28) showed real gaps, and the tests
 added for them are in `tests/test_round2.py`. The current suite catches 30 of 30:
@@ -276,7 +278,9 @@ added for them are in `tests/test_round2.py`. The current suite catches 30 of 30
 ## Reproduce
 
 ```
-python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Python 3.11 (Linux/macOS: .venv/bin/pip)
+python -m venv .venv                     # Python 3.11
+.venv\Scripts\activate                   # cmd / PowerShell; Git Bash: source .venv/Scripts/activate; Linux / macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
 python -m pytest -q                      # offline, uses the committed files
 python scripts/run_all.py                # re-creates results/, exports/, figures/, README.md
 python scripts/mutation_test.py          # mutation test of the test suite
@@ -285,7 +289,7 @@ python scripts/fetch_osm.py --out-dir tmp   # needs network: a newer OSM snapsho
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Data: OpenStreetMap (c) OpenStreetMap contributors, ODbL; the
+Code: MIT (see `LICENSE`); the other rights are in `THIRD_PARTY_NOTICES.md`. Data: OpenStreetMap (c) OpenStreetMap contributors, ODbL; the
 fitted alignment, tables, exports and figures are derived from it and carry the same
 licence and attribution. The LandXML schema is LandXML.org's. The LTA document is (c) LTA
 and is not included; only the individual limit values the calculation uses are quoted, each

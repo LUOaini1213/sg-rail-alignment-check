@@ -28,10 +28,10 @@ appears that does not come from a results file.
 | Input | {{j:results/segment.json:vertices}} OpenStreetMap vertices (median spacing {{j:results/segment.json:vertex_spacing_median_m:.1f}} m), snapshot {{j:results/segment.json:osm_base_timestamp}} |
 | Fitted alignment | {{j:results/fit_summary.json:elements}} elements: {{j:results/fit_summary.json:elements_by_type.line}} tangents, {{j:results/fit_summary.json:elements_by_type.spiral}} clothoids, {{j:results/fit_summary.json:elements_by_type.arc}} circular arcs ({{j:results/summary.json:major_curves}} main curves, {{j:results/summary.json:minor_curves}} small deflections) |
 | Fit residual | OSM vertices lie {{j:results/fit_summary.json:vertex_offset_rms_m:.2f}} m RMS from the fitted alignment ({{j:results/summary.json:residual_percentile}}th percentile {{j:results/fit_summary.json:vertex_offset_p95_m:.2f}} m, max {{j:results/fit_summary.json:vertex_offset_max_m:.2f}} m) |
-| Radii of the main curves | {{j:results/summary.json:major_radius_min_m:.0f}} - {{j:results/summary.json:major_radius_max_m:.0f}} m. Well determined for {{j:results/summary.json:well_determined_curves}} ({{j:results/summary.json:well_determined_radius_min_m:.0f}} - {{j:results/summary.json:well_determined_radius_max_m:.0f}} m); for {{j:results/summary.json:poorly_determined_curves}} the radius moves by more than {{j:results/summary.json:poorly_determined_rel_pct:.0f}} % with the unknown transition length |
+| Radii of the main curves | {{j:results/summary.json:major_radius_min_m:.0f}} - {{j:results/summary.json:major_radius_max_m:.0f}} m. Well determined for {{j:results/summary.json:well_determined_curves}} ({{j:results/summary.json:well_determined_radius_min_m:.0f}} - {{j:results/summary.json:well_determined_radius_max_m:.0f}} m); for {{j:results/summary.json:poorly_determined_curves}} the radius moves by more than {{j:results/summary.json:poorly_determined_rel_pct:.0f}} % (or the curve is lost) with the unknown transition length, a processing choice or the use of the other track |
 | Transition lengths | not determinable from OSM: for {{j:results/summary.json:majors_where_no_clothoid_not_rejected}} of {{j:results/summary.json:major_curves}} main curves the data cannot reject "no transition at all", and for {{j:results/summary.json:majors_where_longest_clothoid_not_rejected}} they cannot reject the longest length tried ({{j:results/summary.json:clothoid_grid_max_m:.0f}} m) |
-| CDC radius limit | {{j:results/summary.json:majors_below_absolute_minimum}} of {{j:results/summary.json:major_curves}} main curves have a fitted radius below the {{j:results/criteria_used.json:radius_min_m.mainline_aboveground.absolute_minimum}} m absolute minimum that the current CDC sets for new above-ground mainline (cl. 2.2.1.7); for {{j:results/summary.json:majors_robustly_below_absolute_minimum}} ({{j:results/summary.json:majors_robustly_below_absolute_minimum_names}}) that holds over the whole Monte Carlo range and for every transition length the data allow. The design-check section explains what this does and does not mean |
-| Speed by radius | {{j:results/summary.json:speed_radius_desirable_min_kmh:.0f}} - {{j:results/summary.json:speed_radius_desirable_max_kmh:.0f}} km/h with Maximum cant + deficiency, {{j:results/summary.json:speed_radius_absolute_min_kmh:.0f}} - {{j:results/summary.json:speed_radius_absolute_max_kmh:.0f}} km/h with the Absolute maximum (concrete track assumed) |
+| CDC radius limit | {{j:results/summary.json:majors_below_absolute_minimum}} of {{j:results/summary.json:major_curves}} main curves have a fitted radius below the {{j:results/criteria_used.json:radius_min_m.mainline_aboveground.absolute_minimum}} m absolute minimum that the current CDC sets for new above-ground mainline (cl. 2.2.1.7); for {{j:results/summary.json:majors_robustly_below_absolute_minimum}} ({{j:results/summary.json:majors_robustly_below_absolute_minimum_names}}) that holds over the whole Monte Carlo range, for every transition length the data allow and in every re-fit variant below. The design-check section explains what this does and does not mean |
+| Speed by radius | {{j:results/summary.json:speed_radius_desirable_well_min_kmh:.0f}} - {{j:results/summary.json:speed_radius_desirable_well_max_kmh:.0f}} km/h for the well-determined curves with Maximum cant + deficiency. All main curves: {{j:results/summary.json:speed_radius_desirable_min_kmh:.0f}} - {{j:results/summary.json:speed_radius_desirable_max_kmh:.0f}} km/h with Maximum cant + deficiency, {{j:results/summary.json:speed_radius_absolute_min_kmh:.0f}} - {{j:results/summary.json:speed_radius_absolute_max_kmh:.0f}} km/h with the Absolute maximum (concrete track assumed); the upper ends come from curves whose radius is not determined |
 | LandXML | {{j:results/summary.json:landxml_elements}} elements, schema-valid: {{j:results/summary.json:landxml_valid:yesno}} ({{j:results/summary.json:landxml_errors}} errors); read back to within {{j:results/summary.json:landxml_readback_max_mm:.3f}} mm |
 | Tests | {{j:results/mutation_report.json:tests_collected}} pytest tests; {{j:results/mutation_report.json:mutants_killed}} of {{j:results/mutation_report.json:mutants_total}} deliberate bugs caught (mutation test, below) |
 
@@ -75,13 +75,14 @@ appears that does not come from a results file.
 
 {{table:curves}}
 
-*Monte Carlo:* {{j:results/fit_summary.json:monte_carlo_runs}} re-fits after adding Gaussian noise of {{j:results/fit_summary.json:monte_carlo_sigma_m:.2f}} m (the vertex RMS) to every OSM
-vertex, transition lengths held, started from the baseline solution. {{j:results/fit_summary.json:monte_carlo_converged}} of the {{j:results/fit_summary.json:monte_carlo_runs}} re-fits met the
-solver's convergence test (`results/monte_carlo.csv`, column `converged`); the radii of all
-runs are used as they are, so the range is indicative only. *Clothoid lengths not rejected:* grid lengths whose
+*Monte Carlo:* {{j:results/fit_summary.json:monte_carlo_runs}} re-fits after adding Gaussian noise of {{j:results/fit_summary.json:monte_carlo_sigma_m:.2f}} m (the residual
+standard error: sum of squares over vertices minus fitted parameters) to every OSM vertex,
+transition lengths held, started from the baseline solution. {{j:results/fit_summary.json:monte_carlo_converged}} of the {{j:results/fit_summary.json:monte_carlo_runs}} re-fits
+converged with elements overlapping by no more than {{j:results/fit_summary.json:settings.overlap_tolerance_mm:.0f}} mm (`results/monte_carlo.csv`, columns
+`converged` and `overlap_mm`); so few runs make the range indicative only. *Clothoid lengths not rejected:* grid lengths whose
 sum of squared vertex offsets is within the chi-square ({{j:results/summary.json:profile_dof}} dof, {{j:results/summary.json:profile_confidence_pct:.0f}} %) threshold of the best
 ("+": the interval reaches the end of the grid); lengths whose local re-fit was not accepted
-(elements overlapping their neighbours, or the solver stopping early) are left out. *R over those lengths:* the radius re-fitted
+(elements overlapping by more than {{j:results/fit_summary.json:settings.overlap_tolerance_mm:.0f}} mm, or the solver stopping early) are left out. *R over those lengths:* the radius re-fitted
 for each of them - radius and transition length trade off against each other, so this range
 is usually the wider and more honest uncertainty. Where the fitted radius lies outside that range,
 the full re-fit settled in a different local minimum from the local profile: the radius of
@@ -100,8 +101,8 @@ matching curve found in that variant.
   vertices, assumed radius of the small curves) move the radii of the well-determined curves
   ({{j:results/summary.json:well_determined_curves}}) by at most {{j:results/summary.json:sensitivity_fit_choices_max_abs_dr_well_m:.1f}} m, and those of {{j:results/summary.json:poorly_determined_curves}} by up to
   {{j:results/summary.json:sensitivity_fit_choices_max_abs_dr_poor_m:.0f}} m.
-* The **other track** is an independent digitisation; for the well-determined curves its
-  radii differ by {{j:results/summary.json:sensitivity_other_track_dr_min_m:+.1f}} to {{j:results/summary.json:sensitivity_other_track_dr_max_m:+.1f}} m. Part of that is real (the inner and outer
+* The **other track** is a separately drawn OSM line (whether it was traced independently
+  is not known); for the well-determined curves its radii differ by {{j:results/summary.json:sensitivity_other_track_dr_min_m:+.1f}} to {{j:results/summary.json:sensitivity_other_track_dr_max_m:+.1f}} m. Part of that is real (the inner and outer
   tracks of a curve differ by the track spacing), the rest is mapping noise.
 * Reading the radius off the smoothed curvature diagram without fitting is biased by the
   smoothing: with the heaviest smoothing it is {{j:results/summary.json:plateau.sigma_50.min_m:+.0f}} to {{j:results/summary.json:plateau.sigma_50.max_m:+.0f}} m off the fitted value.
@@ -140,7 +141,8 @@ Equilibrium cant / cant deficiency (I) or excess (E) in mm with an **assumed** a
 {{table:platforms}}
 
 The curves next to the platforms are small deflections whose extent depends on the assumed
-radius, so this check is indicative only.
+radius, so this check is indicative only. Joo Koon clears the limit by a few centimetres, much
+less than the uncertainty of the fit: read its "yes" as undecided.
 
 ## 4. Exports (`exports/`)
 
@@ -150,7 +152,7 @@ radius, so this check is indicative only.
 | `ewl_tuas_link_pioneer_eb.dxf` | DXF (metres): tangents as LINE, arcs as ARC, clothoids as polylines, the OSM line, key points and chainage ticks on separate layers |
 | `ewl_tuas_link_pioneer_eb.dgn` | DGN v7 written with GDAL's DGN driver (each element stroked as a line string); read back with GDAL only |
 | `ewl_tuas_link_pioneer_eb_setout_20m.csv` | chainage, easting, northing, bearing and curvature every {{j:results/exports.json:setout.step_m:.0f}} m ({{j:results/exports.json:setout.rows}} rows) |
-| `ewl_tuas_link_pioneer_eb_keypoints.csv` | TS / SC / CS / ST (or TC / CT) points with the fields listed in CDC cl. 2.2.5.2 |
+| `ewl_tuas_link_pioneer_eb_keypoints.csv` | TS / SC / CS / ST (or TC / CT) points with coordinates, bearing, radius, clothoid length, speed by radius and assumed cant (not every field that CDC cl. 2.2.5.2 lists: no cant gradient or rates of change) |
 
 Chainages start at zero at the start of the segment; they are not LTA chainages.
 
@@ -209,7 +211,9 @@ added for them are in `tests/test_round2.py`. The current suite catches {{j:resu
 ## Reproduce
 
 ```
-python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Python 3.11 (Linux/macOS: .venv/bin/pip)
+python -m venv .venv                     # Python 3.11
+.venv\Scripts\activate                   # cmd / PowerShell; Git Bash: source .venv/Scripts/activate; Linux / macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
 python -m pytest -q                      # offline, uses the committed files
 python scripts/run_all.py                # re-creates results/, exports/, figures/, README.md
 python scripts/mutation_test.py          # mutation test of the test suite
@@ -218,7 +222,7 @@ python scripts/fetch_osm.py --out-dir tmp   # needs network: a newer OSM snapsho
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Data: OpenStreetMap (c) OpenStreetMap contributors, ODbL; the
+Code: MIT (see `LICENSE`); the other rights are in `THIRD_PARTY_NOTICES.md`. Data: OpenStreetMap (c) OpenStreetMap contributors, ODbL; the
 fitted alignment, tables, exports and figures are derived from it and carry the same
 licence and attribution. The LandXML schema is LandXML.org's. The LTA document is (c) LTA
 and is not included; only the individual limit values the calculation uses are quoted, each
