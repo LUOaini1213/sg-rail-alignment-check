@@ -141,7 +141,8 @@ Equilibrium cant / cant deficiency (I) or excess (E) in mm with an **assumed** a
 {{table:platforms}}
 
 The curves next to the platforms are small deflections whose extent depends on the assumed
-radius, so this check is indicative only.
+radius, so this check is indicative only. Joo Koon clears the limit by a few centimetres, much
+less than the uncertainty of the fit: read its "yes" as undecided.
 
 ## 4. Exports (`exports/`)
 
